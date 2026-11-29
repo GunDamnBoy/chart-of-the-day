@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-11-28T03:42:06+00:00",
+ "updated": "2026-11-29T03:52:57+00:00",
  "days": [
+  {
+   "date": "2026-11-29",
+   "weekday": "日",
+   "headline": "國家隊托底，中國大型股只漲 2%；美股反彈、信用利差沒收",
+   "charts": 5,
+   "themes": [
+    "中國",
+    "生技健護",
+    "美股與財報",
+    "央行、利率與匯率",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-11-29.json"
+  },
   {
    "date": "2026-11-28",
    "weekday": "六",
@@ -2126,6 +2144,6 @@
    ]
   }
  ],
- "updatedLabel": "11/28 11:42",
- "count": 113
+ "updatedLabel": "11/29 11:52",
+ "count": 114
 }

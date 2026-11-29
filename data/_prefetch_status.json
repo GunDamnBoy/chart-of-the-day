@@ -1,6 +1,6 @@
 {
- "started": "2026-11-28T11:00:06+08:00",
- "finished": "2026-11-28T11:02:28+08:00",
+ "started": "2026-11-29T11:00:05+08:00",
+ "finished": "2026-11-29T11:02:28+08:00",
  "host": "Mac-mini.local",
  "requested": 53,
  "ok": 41,
@@ -243,6 +243,12 @@
    "monthly": false
   },
   {
+   "id": "NASDAQCOM",
+   "n": 2995,
+   "last": "2026-11-27",
+   "monthly": false
+  },
+  {
    "id": "NIKKEI225",
    "n": 2907,
    "last": "2026-11-27",
@@ -258,12 +264,6 @@
    "id": "VIXCLS",
    "n": 3027,
    "last": "2026-11-26",
-   "monthly": false
-  },
-  {
-   "id": "NASDAQCOM",
-   "n": 2994,
-   "last": "2026-11-25",
    "monthly": false
   }
  ],
