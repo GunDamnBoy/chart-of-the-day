@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-11-29T03:52:57+00:00",
+ "updated": "2026-11-30T03:46:34+00:00",
  "days": [
+  {
+   "date": "2026-11-30",
+   "weekday": "一",
+   "headline": "那指一週彈 6.7% 迎聽證與非農，金銅跟著 AI 走",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "黃金",
+    "AI 與半導體",
+    "亞太（韓國、印度、東南亞）",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-11-30.json"
+  },
   {
    "date": "2026-11-29",
    "weekday": "日",
@@ -2144,6 +2162,6 @@
    ]
   }
  ],
- "updatedLabel": "11/29 11:52",
- "count": 114
+ "updatedLabel": "11/30 11:46",
+ "count": 115
 }
