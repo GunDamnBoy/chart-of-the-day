@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-11-30T03:46:34+00:00",
+ "updated": "2026-12-01T03:39:22+00:00",
  "days": [
+  {
+   "date": "2026-12-01",
+   "weekday": "二",
+   "headline": "台股五天漲 11.7%，外資第五天才進場",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "亞太（韓國、印度、東南亞）",
+    "黃金",
+    "AI 與半導體",
+    "台灣"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar",
+    "heatmap"
+   ],
+   "file": "data/2026-12-01.json"
+  },
   {
    "date": "2026-11-30",
    "weekday": "一",
@@ -2162,6 +2181,6 @@
    ]
   }
  ],
- "updatedLabel": "11/30 11:46",
- "count": 115
+ "updatedLabel": "12/1 11:39",
+ "count": 116
 }
