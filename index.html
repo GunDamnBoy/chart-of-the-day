@@ -5,111 +5,115 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日五圖 · Chart of the Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#14161A; --muted:#6B7076; --faint:#9BA0A6; --grid:#E7E5E2;
-  --rule:#DCD9D5; --bg:#FAF9F7; --card:#FFFFFF; --accent:#D70C18; --navy:#1F4E79;
-  --max:1080px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.75}
+/* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」；本站站色 橘 #ff7a1a）
+   VOICE: 晨間交班單，結論先行，一句一件事
+   IDEA: 藥盒標籤——站色色帶放今天的結論，白底放圖與判讀
+   COLOUR: 站色色塊上一律黑字 #0b0b0b；圖表區固定白底（ECharts 配色寫在每天的 JSON 裡）
+   TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
+:root{color-scheme:light dark;--site:#ff7a1a;
+--bg:light-dark(#ffffff,#0f0d0b);--ink:light-dark(#0b0b0b,#f3efe9);--mute:light-dark(#5b5f63,#b3aca3);
+--line:light-dark(#dcdcdc,#3a322b);--card:light-dark(#ffffff,#1a1612);--soft:light-dark(#f4f4f2,#241e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.num{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
 a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-
-header{border-bottom:2px solid var(--ink);background:var(--card)}
-.masthead{display:flex;align-items:baseline;gap:14px;padding:22px 0 14px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:700;letter-spacing:-.02em}
-.logo span{color:var(--accent)}
-.kicker{font-size:12px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
-.navbar{display:flex;align-items:center;gap:10px;padding:10px 0 16px;flex-wrap:wrap}
-.navbar select,.navbar button{font-family:inherit;font-size:13px;padding:6px 12px;
-  border:1px solid var(--rule);background:var(--card);border-radius:3px;cursor:pointer;color:var(--ink)}
-.navbar button:hover:not(:disabled){border-color:var(--ink)}
-.navbar button:disabled{opacity:.35;cursor:default}
-.filters{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:12px;padding:4px 11px;border:1px solid var(--rule);border-radius:999px;
-  background:var(--card);cursor:pointer;color:var(--muted)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-.lede{padding:26px 0 6px}
-.lede h1{margin:0 0 10px;font-size:30px;line-height:1.35;letter-spacing:-.01em}
-.lede p{margin:0;color:var(--muted);font-size:15.5px;max-width:66ch}
-.datestamp{font-size:13px;color:var(--faint);margin-bottom:8px}
-
-.card{background:var(--card);border:1px solid var(--rule);border-radius:4px;
-  margin:26px 0;overflow:hidden}
-.card-head{padding:20px 24px 0}
-.badges{display:flex;gap:7px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.badge{font-size:11px;padding:3px 9px;border-radius:2px;letter-spacing:.04em}
-.b-slot{background:var(--accent);color:#fff;font-weight:500}
-.b-theme{background:#EFEDEA;color:var(--muted)}
-.card h2{margin:0 0 4px;font-size:21px;line-height:1.4;letter-spacing:-.01em}
-.card .sub{margin:0;color:var(--muted);font-size:13.5px}
-.chart{height:400px;margin:8px 0 0;padding:0 10px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.top{background:var(--site);color:#0b0b0b}
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.logo{font-size:20px;font-weight:900}
+.logo small{font:500 13px "Schibsted Grotesk",sans-serif;margin-left:8px;opacity:.75}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav button,.nav select{font:700 14px "Noto Sans TC",sans-serif;color:#0b0b0b;background:transparent;border:1.5px solid #0b0b0b;padding:8px 12px;min-height:40px;cursor:pointer}
+.nav select{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-weight:500;background:rgba(255,255,255,.35)}
+.nav button:hover:not(:disabled){background:#0b0b0b;color:var(--site)}
+.nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,.chip:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.stamp{margin-top:22px;font-size:14px;font-weight:500}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.15;margin:6px 0 12px;font-weight:900;text-wrap:balance;max-width:24em}
+.stand{margin:0;font-size:16px;max-width:68ch}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(11,11,11,.3);border:1px solid rgba(11,11,11,.3);margin-top:24px}
+.five a{display:flex;flex-direction:column;gap:4px;background:var(--site);padding:12px 14px;text-decoration:none;color:#0b0b0b;min-height:44px}
+.five a:hover{background:#ff9447}
+.five .n{font-size:26px;font-weight:800;line-height:1}
+.five .th{font-size:13px;font-weight:500}
+.five .tt{font-size:15px;font-weight:700;line-height:1.45}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.bar .lab{font-size:14px;color:var(--mute);margin-right:4px}
+.chip{font:500 14px "Noto Sans TC",sans-serif;padding:6px 12px;min-height:36px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.card{border:1.5px solid var(--ink);background:var(--card);margin:26px 0;scroll-margin-top:16px}
+.ch{display:flex;gap:14px;align-items:flex-start;padding:18px 22px 4px}
+.ch .n{font-size:34px;font-weight:800;line-height:1;color:var(--ink)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:13px;font-weight:700;padding:1px 8px;border:1.5px solid var(--ink);white-space:nowrap}
+.b-slot{background:var(--site);border-color:var(--site);color:#0b0b0b}
+.card h2{margin:0;font-size:22px;line-height:1.35;font-weight:900;text-wrap:balance}
+.card .sub{margin:4px 0 0;color:var(--mute);font-size:14px}
+.chartbox{margin:12px 22px 0;background:#fff;border:1px solid var(--line)}
+.chart{height:400px}
 @media(max-width:720px){.chart{height:320px}}
-.takeaway{margin:4px 24px 0;padding:13px 16px;background:#FBF3F4;
-  border-left:3px solid var(--accent);font-size:15px;font-weight:500}
-.body{padding:6px 24px 0}
-.body p{margin:14px 0;font-size:15px}
-.sowhat{margin:16px 24px 0;padding:14px 16px;background:#F4F6F8;border-left:3px solid var(--navy);font-size:14.5px}
-.sowhat b{color:var(--navy)}
-.watch{padding:4px 24px 0}
-.watch b{font-size:13px;color:var(--muted);letter-spacing:.04em}
-.watch ul{margin:6px 0 0;padding-left:20px}
-.watch li{font-size:14px;margin:4px 0}
-.card-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-  padding:16px 24px 20px;margin-top:14px;border-top:1px solid var(--grid)}
-.tag{font-size:11.5px;color:var(--muted);background:#F2F0ED;padding:3px 9px;border-radius:2px}
+.takeaway{margin:14px 22px 0;padding:12px 16px;background:var(--soft);font-size:16px;font-weight:700}
+.takeaway b{font-weight:900}
+.body{padding:2px 22px 0}
+.body p{margin:14px 0;font-size:16px;max-width:72ch}
+.sowhat{margin:12px 22px 0;padding:12px 16px;border:1.5px solid var(--ink);font-size:15px}
+.sowhat b{font-weight:900}
+.watch{padding:12px 22px 0}
+.watch b{font-size:14px;font-weight:700;color:var(--mute)}
+.watch ul{margin:4px 0 0;padding-left:20px}
+.watch li{font-size:15px;margin:4px 0}
+.cf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 22px 16px;margin-top:16px;border-top:1.5px solid var(--line)}
+.tag{font-size:13px;background:var(--soft);padding:2px 9px}
 .dl{margin-left:auto;display:flex;gap:8px}
-.dl a{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--rule);
-  padding:4px 10px;border-radius:3px}
-.dl a:hover{border-color:var(--ink);color:var(--ink)}
-
-.runlog{margin:34px 0;padding:16px 20px;background:#FFF9E8;border:1px solid #EADFBE;
-  border-radius:4px;font-size:13px;color:#6B5A2A}
-.runlog b{display:block;margin-bottom:5px}
-.qa{margin-top:8px;font-family:ui-monospace,monospace;font-size:12px}
-footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 50px;
-  font-size:12.5px;color:var(--faint)}
-.empty{padding:60px 0;text-align:center;color:var(--faint)}
+.dl a{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.dl a:hover{background:var(--ink);color:var(--bg)}
+.runlog{margin:34px 0;padding:16px 20px;border:1.5px dashed var(--mute);font-size:14px;color:var(--mute)}
+.runlog b{display:block;margin-bottom:5px;color:var(--ink)}
+.qa{margin-top:8px;font-family:ui-monospace,monospace;font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five a:last-child{grid-column:span 2}}
+@media(max-width:600px){.nav{margin-left:0;width:100%}.nav select{flex:1}.ch{padding:16px 16px 4px}.chartbox,.takeaway,.sowhat{margin-left:16px;margin-right:16px}.body,.watch,.cf{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
-<header>
+<header class="band top">
   <div class="wrap">
-    <div class="masthead">
-      <div class="logo">每日<span>五圖</span></div>
-      <div class="kicker">Chart of the Day</div>
+    <div class="mast">
+      <div class="logo">每日五圖<small>Chart of the Day</small></div>
+      <div class="nav">
+        <button id="prev" type="button">← 前一期</button>
+        <select id="daypick" aria-label="選擇日期"></select>
+        <button id="next" type="button">後一期 →</button>
+      </div>
     </div>
-    <div class="navbar">
-      <button id="prev">← 前一期</button>
-      <select id="daypick"></select>
-      <button id="next">後一期 →</button>
-      <div class="filters" id="filters"></div>
-    </div>
+    <div class="stamp num" id="datestamp">讀取中…</div>
+    <h1 id="headline"></h1>
+    <p class="stand" id="standfirst"></p>
+    <nav class="five" id="five" aria-label="今天的五張圖"></nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="lede">
-    <div class="datestamp" id="datestamp"></div>
-    <h1 id="headline"></h1>
-    <p id="standfirst"></p>
+<main class="band">
+  <div class="wrap">
+    <div class="bar" id="filters"></div>
+    <div id="charts"></div>
+    <div id="runlog"></div>
   </div>
-  <div id="charts"></div>
-  <div id="runlog"></div>
 </main>
 
-<footer><div class="wrap">
+<footer class="band"><div class="wrap">
   每日五圖 · 圖表由公開資料自行重製，非轉載。資料來源標註於各圖頁尾。<br>
   上游：投顧知識庫每日儀表板；下游：主題匯流訊號報、House View。
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script>
+{
 const $ = s => document.querySelector(s);
 let DAYS = [], DOC = null, FILTER = null, INSTANCES = [];
 
@@ -122,7 +126,7 @@ async function boot(){
   // 也不要倚賴 index.json 的既有順序，這裡自己排定序。
   DAYS = idx.days.slice().sort((a, b) => b.date.localeCompare(a.date));
   const sel = $('#daypick');
-  sel.innerHTML = DAYS.map(d => `<option value="${d.date}">${d.date}（${d.weekday||''}）</option>`).join('');
+  sel.innerHTML = DAYS.map(d => `<option value="${esc(d.date)}">${esc(d.date)}（${esc(d.weekday||'')}）</option>`).join('');
   sel.onchange = () => load(sel.value);
   $('#prev').onclick = () => step(1);
   $('#next').onclick = () => step(-1);
@@ -140,56 +144,75 @@ async function load(day){
   const i = DAYS.findIndex(d => d.date === day);
   $('#prev').disabled = (i >= DAYS.length - 1);
   $('#next').disabled = (i <= 0);
-  $('#datestamp').textContent = `${DOC.date}　${DOC.weekday || ''}　·　資料截至 ${(DOC.window||{}).data_asof || '—'}`;
+  const W = DOC.window || {};
+  const when = W.data_asof ? `資料截至 ${W.data_asof}` : (W.to ? `台北 ${String(W.to).slice(11,16)} 產出` : '');
+  $('#datestamp').textContent = [DOC.date, DOC.weekday || '', when].filter(Boolean).join('　·　');
   $('#headline').textContent = DOC.headline || '';
   $('#standfirst').textContent = DOC.standfirst || '';
+  FILTER = null;
+  buildFive();
   buildFilters();
   render();
   renderRunlog();
 }
 
+function buildFive(){
+  $('#five').innerHTML = DOC.charts.map((c, i) => `
+    <a href="#card-${i}" data-i="${i}">
+      <span class="n num">${i+1}</span>
+      <span class="th">${esc(c.slot)}｜${esc(c.theme)}</span>
+      <span class="tt">${esc(c.title)}</span>
+    </a>`).join('');
+  $('#five').querySelectorAll('a').forEach(a => a.onclick = () => {
+    if(FILTER && DOC.charts[+a.dataset.i].theme !== FILTER){ FILTER = null; buildFilters(); render(); }
+  });
+}
+
 function buildFilters(){
   const themes = [...new Set(DOC.charts.map(c => c.theme))];
-  $('#filters').innerHTML =
-    [`<span class="chip ${FILTER?'':'on'}" data-t="">全部</span>`]
-    .concat(themes.map(t => `<span class="chip ${FILTER===t?'on':''}" data-t="${t}">${t}</span>`)).join('');
+  $('#filters').innerHTML = '<span class="lab">主題</span>' +
+    [`<button type="button" class="chip ${FILTER?'':'on'}" data-t="">全部</button>`]
+    .concat(themes.map(t => `<button type="button" class="chip ${FILTER===t?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`)).join('');
   $('#filters').querySelectorAll('.chip').forEach(el => el.onclick = () => {
     FILTER = el.dataset.t || null; buildFilters(); render();
   });
 }
 
-function esc(s){ return String(s??'').replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
 function render(){
   INSTANCES.forEach(i => i.dispose()); INSTANCES = [];
-  const list = DOC.charts.filter(c => !FILTER || c.theme === FILTER);
+  const list = DOC.charts.map((c, i) => [c, i]).filter(([c]) => !FILTER || c.theme === FILTER);
   if(!list.length){ $('#charts').innerHTML = '<div class="empty">這個主題今天沒有圖。</div>'; return; }
-  $('#charts').innerHTML = list.map((c, i) => `
-    <article class="card">
-      <div class="card-head">
-        <div class="badges">
-          <span class="badge b-slot">${esc(c.slot)}</span>
-          <span class="badge b-theme">${esc(c.theme)}</span>
+  $('#charts').innerHTML = list.map(([c, i]) => `
+    <article class="card" id="card-${i}">
+      <div class="ch">
+        <span class="n num">${i+1}</span>
+        <div>
+          <div class="badges">
+            <span class="badge b-slot">${esc(c.slot)}</span>
+            <span class="badge">${esc(c.theme)}</span>
+          </div>
+          <h2>${esc(c.title)}</h2>
+          <p class="sub">${esc(c.subtitle)}</p>
         </div>
-        <h2>${esc(c.title)}</h2>
-        <p class="sub">${esc(c.subtitle)}</p>
       </div>
-      <div class="chart" id="ec-${i}"></div>
-      <div class="takeaway">${esc(c.takeaway)}</div>
-      <div class="body">${(c.reading||'').split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="takeaway"><b>結論：</b>${esc(c.takeaway)}</div>
+      <div class="chartbox"><div class="chart" id="ec-${i}"></div></div>
       ${c.so_what ? `<div class="sowhat"><b>對投組的意涵：</b>${esc(c.so_what)}</div>` : ''}
+      <div class="body">${(c.reading||'').split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>
       ${(c.watch||[]).length ? `<div class="watch"><b>接下來看什麼</b><ul>${c.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
-      <div class="card-foot">
+      <div class="cf">
         ${(c.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
         <span class="dl">
-          <a href="${c.files?.png||'#'}" download>下載 PNG</a>
-          <a href="${c.files?.svg||'#'}" download>SVG</a>
+          <a href="${esc(c.files?.png||'#')}" download>下載 PNG</a>
+          <a href="${esc(c.files?.svg||'#')}" download>SVG</a>
         </span>
       </div>
     </article>`).join('');
 
-  list.forEach((c, i) => {
-    if(!c.option) return;
+  list.forEach(([c, i]) => {
+    if(!c.option || !window.echarts) return;
     const el = document.getElementById('ec-' + i);
     const inst = echarts.init(el, null, {renderer:'canvas'});
     inst.setOption(c.option);
@@ -205,12 +228,13 @@ function renderRunlog(){
     <b>本期產出紀錄</b>
     ${a.run ? esc(a.run) : ''}
     ${qa.length ? `<div class="qa">資料品質旗標（單日跳動異常，待人工覆核）：<br>` +
-      qa.map(f => `· ${esc(f.series)}　${esc(f.date)}　${f.pct>0?'+':''}${f.pct}%　z=${f.z}`).join('<br>') + `</div>` : ''}
+      qa.map(f => `· ${esc(f.series)}　${esc(f.date)}　${f.pct>0?'+':''}${esc(f.pct)}%　z=${esc(f.z)}`).join('<br>') + `</div>` : ''}
   </div>`;
 }
 
 addEventListener('resize', () => INSTANCES.forEach(i => i.resize()));
-boot().catch(e => { $('#charts').innerHTML = `<div class="empty">載入失敗：${e.message}</div>`; });
+boot().catch(e => { $('#charts').innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`; });
+}
 </script>
 </body>
 </html>
