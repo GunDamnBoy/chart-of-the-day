@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-01T03:39:22+00:00",
+ "updated": "2026-12-02T03:40:20+00:00",
  "days": [
+  {
+   "date": "2026-12-02",
+   "weekday": "三",
+   "headline": "殖利率回升是 2 年期在帶，美光三天漲 22%",
+   "charts": 5,
+   "themes": [
+    "央行、利率與匯率",
+    "能源與原物料",
+    "美股與財報",
+    "信用債",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar",
+    "heatmap"
+   ],
+   "file": "data/2026-12-02.json"
+  },
   {
    "date": "2026-12-01",
    "weekday": "二",
@@ -2181,6 +2200,6 @@
    ]
   }
  ],
- "updatedLabel": "12/1 11:39",
- "count": 116
+ "updatedLabel": "12/2 11:40",
+ "count": 117
 }
