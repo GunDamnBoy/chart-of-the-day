@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-02T03:40:20+00:00",
+ "updated": "2026-12-03T03:43:13+00:00",
  "days": [
+  {
+   "date": "2026-12-03",
+   "weekday": "四",
+   "headline": "晶片回吐一天、韓股五天大漲，長債升的是實質利率",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "亞太（韓國、印度、東南亞）",
+    "黃金",
+    "央行、利率與匯率",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries",
+    "scatter"
+   ],
+   "file": "data/2026-12-03.json"
+  },
   {
    "date": "2026-12-02",
    "weekday": "三",
@@ -2200,6 +2219,6 @@
    ]
   }
  ],
- "updatedLabel": "12/2 11:40",
- "count": 117
+ "updatedLabel": "12/3 11:43",
+ "count": 118
 }
