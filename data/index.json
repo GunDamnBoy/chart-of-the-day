@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-03T03:43:13+00:00",
+ "updated": "2026-12-04T03:38:55+00:00",
  "days": [
+  {
+   "date": "2026-12-04",
+   "weekday": "五",
+   "headline": "費半五日漲 14%、加權收回四成，高收益利差吐回近半",
+   "charts": 5,
+   "themes": [
+    "台灣",
+    "AI 與半導體",
+    "央行、利率與匯率",
+    "黃金",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-04.json"
+  },
   {
    "date": "2026-12-03",
    "weekday": "四",
@@ -2219,6 +2237,6 @@
    ]
   }
  ],
- "updatedLabel": "12/3 11:43",
- "count": 118
+ "updatedLabel": "12/4 11:38",
+ "count": 119
 }
