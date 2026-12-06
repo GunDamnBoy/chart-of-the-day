@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T11:02:26+08:00",
+ "checked_at": "2026-12-06T11:02:31+08:00",
  "host": "Mac-mini.local",
  "source": "macro_release.check()",
  "items": [
@@ -7,21 +7,21 @@
    "kind": "NFP",
    "label": "非農就業",
    "last_updated": "2026-12-04T07:50:38",
-   "age_hours": 14.2,
-   "fresh": true
+   "age_hours": 38.2,
+   "fresh": false
   },
   {
    "kind": "CPI",
    "label": "消費者物價",
    "last_updated": "2026-11-10T08:12:46",
-   "age_hours": 589.8,
+   "age_hours": 613.8,
    "fresh": false
   },
   {
    "kind": "PCE",
    "label": "個人消費支出物價",
    "last_updated": "2026-11-25T07:42:50",
-   "age_hours": 230.3,
+   "age_hours": 254.3,
    "fresh": false
   }
  ]

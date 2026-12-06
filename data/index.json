@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-05T03:40:33+00:00",
+ "updated": "2026-12-06T03:39:16+00:00",
  "days": [
+  {
+   "date": "2026-12-06",
+   "weekday": "日",
+   "headline": "升息週前 10 年期第七度站回 5%，那指守線剩 2.5%",
+   "charts": 5,
+   "themes": [
+    "央行、利率與匯率",
+    "美股與財報",
+    "歐洲",
+    "AI 與半導體",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-06.json"
+  },
   {
    "date": "2026-12-05",
    "weekday": "六",
@@ -2255,6 +2273,6 @@
    ]
   }
  ],
- "updatedLabel": "12/5 11:40",
- "count": 120
+ "updatedLabel": "12/6 11:39",
+ "count": 121
 }
