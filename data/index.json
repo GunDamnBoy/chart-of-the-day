@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-06T03:39:16+00:00",
+ "updated": "2026-12-07T03:40:42+00:00",
  "days": [
+  {
+   "date": "2026-12-07",
+   "weekday": "一",
+   "headline": "台股分化、日設備股腰斬，股債相關翻正迎升息週",
+   "charts": 5,
+   "themes": [
+    "台灣",
+    "日本",
+    "美股與財報",
+    "中國",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-07.json"
+  },
   {
    "date": "2026-12-06",
    "weekday": "日",
@@ -2273,6 +2291,6 @@
    ]
   }
  ],
- "updatedLabel": "12/6 11:39",
- "count": 121
+ "updatedLabel": "12/7 11:40",
+ "count": 122
 }
