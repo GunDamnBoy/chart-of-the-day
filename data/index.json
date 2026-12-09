@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-08T03:40:28+00:00",
+ "updated": "2026-12-09T03:40:17+00:00",
  "days": [
+  {
+   "date": "2026-12-09",
+   "weekday": "三",
+   "headline": "費半本季跌 29%，加權六週內第三次五日跌逾 6%",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "台灣",
+    "信用債",
+    "美國政治與政策",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries",
+    "waterfall"
+   ],
+   "file": "data/2026-12-09.json"
+  },
   {
    "date": "2026-12-08",
    "weekday": "二",
@@ -2309,6 +2328,6 @@
    ]
   }
  ],
- "updatedLabel": "12/8 11:40",
- "count": 123
+ "updatedLabel": "12/9 11:40",
+ "count": 124
 }
