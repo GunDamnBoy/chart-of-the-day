@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-09T03:40:17+00:00",
+ "updated": "2026-12-10T03:38:56+00:00",
  "days": [
+  {
+   "date": "2026-12-10",
+   "weekday": "四",
+   "headline": "升息前曲線壓到兩年最平，布蘭特現貨比 WTI 抗跌",
+   "charts": 5,
+   "themes": [
+    "央行、利率與匯率",
+    "黃金",
+    "信用債",
+    "AI 與半導體",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-10.json"
+  },
   {
    "date": "2026-12-09",
    "weekday": "三",
@@ -2328,6 +2346,6 @@
    ]
   }
  ],
- "updatedLabel": "12/9 11:40",
- "count": 124
+ "updatedLabel": "12/10 11:38",
+ "count": 125
 }
