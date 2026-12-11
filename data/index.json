@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-10T03:38:56+00:00",
+ "updated": "2026-12-11T03:39:42+00:00",
  "days": [
+  {
+   "date": "2026-12-11",
+   "weekday": "五",
+   "headline": "核心 CPI 三個月年化 3.6%，費半五日跌 12%",
+   "charts": 5,
+   "themes": [
+    "央行、利率與匯率",
+    "AI 與半導體",
+    "黃金",
+    "台灣",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "scatter",
+    "heatmap"
+   ],
+   "file": "data/2026-12-11.json"
+  },
   {
    "date": "2026-12-10",
    "weekday": "四",
@@ -2346,6 +2365,6 @@
    ]
   }
  ],
- "updatedLabel": "12/10 11:38",
- "count": 125
+ "updatedLabel": "12/11 11:39",
+ "count": 126
 }
