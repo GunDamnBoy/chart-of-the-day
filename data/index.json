@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-11T03:39:42+00:00",
+ "updated": "2026-12-12T03:39:39+00:00",
  "days": [
+  {
+   "date": "2026-12-12",
+   "weekday": "六",
+   "headline": "台股跌幅是費半常態傳導的三倍，能源 ETF 近三年第四深",
+   "charts": 5,
+   "themes": [
+    "台灣",
+    "能源與原物料",
+    "亞太（韓國、印度、東南亞）",
+    "AI 與半導體",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "scatter",
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-12.json"
+  },
   {
    "date": "2026-12-11",
    "weekday": "五",
@@ -2365,6 +2384,6 @@
    ]
   }
  ],
- "updatedLabel": "12/11 11:39",
- "count": 126
+ "updatedLabel": "12/12 11:39",
+ "count": 127
 }
