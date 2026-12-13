@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-12T03:39:39+00:00",
+ "updated": "2026-12-13T03:40:37+00:00",
  "days": [
+  {
+   "date": "2026-12-13",
+   "weekday": "日",
+   "headline": "Fed 升息後 VIX 跳回 26，銀行陷熊市、高收益逼近前高",
+   "charts": 5,
+   "themes": [
+    "金融、併購與企業",
+    "美股與財報",
+    "央行、利率與匯率",
+    "中國",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-13.json"
+  },
   {
    "date": "2026-12-12",
    "weekday": "六",
@@ -2384,6 +2402,6 @@
    ]
   }
  ],
- "updatedLabel": "12/12 11:39",
- "count": 127
+ "updatedLabel": "12/13 11:40",
+ "count": 128
 }

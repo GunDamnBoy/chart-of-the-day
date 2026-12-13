@@ -1,6 +1,6 @@
 {
- "started": "2026-12-12T11:00:06+08:00",
- "finished": "2026-12-12T11:02:29+08:00",
+ "started": "2026-12-13T11:00:05+08:00",
+ "finished": "2026-12-13T11:02:35+08:00",
  "host": "Mac-mini.local",
  "requested": 53,
  "ok": 41,
@@ -225,6 +225,12 @@
    "monthly": false
   },
   {
+   "id": "DEXJPUS",
+   "n": 2980,
+   "last": "2026-12-04",
+   "monthly": false
+  },
+  {
    "id": "DTB3",
    "n": 2986,
    "last": "2026-12-10",
@@ -238,8 +244,8 @@
   },
   {
    "id": "NASDAQCOM",
-   "n": 3004,
-   "last": "2026-12-10",
+   "n": 3005,
+   "last": "2026-12-11",
    "monthly": false
   },
   {
@@ -258,12 +264,6 @@
    "id": "VIXCLS",
    "n": 3037,
    "last": "2026-12-10",
-   "monthly": false
-  },
-  {
-   "id": "DEXJPUS",
-   "n": 2980,
-   "last": "2026-12-04",
    "monthly": false
   }
  ],
