@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-13T03:40:37+00:00",
+ "updated": "2026-12-14T03:40:38+00:00",
  "days": [
+  {
+   "date": "2026-12-14",
+   "weekday": "一",
+   "headline": "台股週跌第三大、東京威力破底，損益平衡探 2024 年低",
+   "charts": 5,
+   "themes": [
+    "台灣",
+    "日本",
+    "美股與財報",
+    "歐洲",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "waterfall",
+    "timeseries"
+   ],
+   "file": "data/2026-12-14.json"
+  },
   {
    "date": "2026-12-13",
    "weekday": "日",
@@ -2402,6 +2420,6 @@
    ]
   }
  ],
- "updatedLabel": "12/13 11:40",
- "count": 128
+ "updatedLabel": "12/14 11:40",
+ "count": 129
 }
