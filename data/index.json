@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-14T03:40:38+00:00",
+ "updated": "2026-12-15T03:39:28+00:00",
  "days": [
+  {
+   "date": "2026-12-15",
+   "weekday": "二",
+   "headline": "八檔 ETF 全黑連黃金都跌，美元不再替費半緩衝",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "能源與原物料",
+    "央行、利率與匯率",
+    "AI 與半導體",
+    "台灣"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries"
+   ],
+   "file": "data/2026-12-15.json"
+  },
   {
    "date": "2026-12-14",
    "weekday": "一",
@@ -2420,6 +2438,6 @@
    ]
   }
  ],
- "updatedLabel": "12/14 11:40",
- "count": 129
+ "updatedLabel": "12/15 11:39",
+ "count": 130
 }
