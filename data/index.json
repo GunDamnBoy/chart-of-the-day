@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-15T03:39:28+00:00",
+ "updated": "2026-12-16T03:38:32+00:00",
  "days": [
+  {
+   "date": "2026-12-16",
+   "weekday": "三",
+   "headline": "標普年內只剩 0.7%，股市大跌時黃金也靠不住",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "台灣",
+    "信用債",
+    "黃金",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar",
+    "scatter"
+   ],
+   "file": "data/2026-12-16.json"
+  },
   {
    "date": "2026-12-15",
    "weekday": "二",
@@ -2438,6 +2457,6 @@
    ]
   }
  ],
- "updatedLabel": "12/15 11:39",
- "count": 130
+ "updatedLabel": "12/16 11:38",
+ "count": 131
 }
