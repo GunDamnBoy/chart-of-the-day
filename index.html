@@ -29,6 +29,9 @@ a{color:inherit}
 .nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .nav button,.nav select{font:700 14px "Noto Sans TC",sans-serif;color:#0b0b0b;background:transparent;border:1.5px solid #0b0b0b;padding:8px 12px;min-height:40px;cursor:pointer}
 .nav select{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-weight:500;background:rgba(255,255,255,.35)}
+/* 展開的原生選單：選項底色與字色寫死成一組。頁面宣告了 color-scheme: light dark，
+   系統深色模式下清單會變深灰底，而 select 的字色寫死 #0b0b0b，選項會黑字疊深底（2026-12-16 防範）。 */
+.nav select option{background:#fff;color:#0b0b0b}
 .nav button:hover:not(:disabled){background:#0b0b0b;color:var(--site)}
 .nav button:disabled{opacity:.35;cursor:default}
 button:focus-visible,select:focus-visible,a:focus-visible,.chip:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -73,6 +76,8 @@ h1{font-size:clamp(28px,4.2vw,46px);line-height:1.15;margin:6px 0 12px;font-weig
 .dl a:hover{background:var(--ink);color:var(--bg)}
 .runlog{margin:34px 0;padding:16px 20px;border:1.5px dashed var(--mute);font-size:14px;color:var(--mute)}
 .runlog b{display:block;margin-bottom:5px;color:var(--ink)}
+.runlog ul{margin:0;padding-left:1.2em}.runlog li{margin:3px 0}
+.runlog code,.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
 .qa{margin-top:8px;font-family:ui-monospace,monospace;font-size:13px}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
@@ -200,7 +205,7 @@ function render(){
       <div class="takeaway"><b>結論：</b>${esc(c.takeaway)}</div>
       <div class="chartbox"><div class="chart" id="ec-${i}"></div></div>
       ${c.so_what ? `<div class="sowhat"><b>對投組的意涵：</b>${esc(c.so_what)}</div>` : ''}
-      <div class="body">${(c.reading||'').split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="body">${(c.reading||'').split('\n\n').map(p => `<p>${md(p)}</p>`).join('')}</div>
       ${(c.watch||[]).length ? `<div class="watch"><b>接下來看什麼</b><ul>${c.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="cf">
         ${(c.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
@@ -215,9 +220,19 @@ function render(){
     if(!c.option || !window.echarts) return;
     const el = document.getElementById('ec-' + i);
     const inst = echarts.init(el, null, {renderer:'canvas'});
-    inst.setOption(c.option);
+    inst.setOption(narrowOption(c.option, el.clientWidth));
+    fitLegend(inst, c.option, el.clientWidth);
     INSTANCES.push(inst);
   });
+}
+
+/* about.run 有兩種形狀：字串（23 期）與條列陣列（107 期）。陣列原本被 esc() 轉成字串，
+   各條用逗號黏成一大段；這裡改成清單。內容裡的 **粗體** 與 `程式碼` 一併轉換（2026-12-16 修）。 */
+function md(s){ return esc(s).replace(/\*\*([^\n]+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+?)`/g,'<code>$1</code>'); }
+function runHtml(run){
+  if(!run) return '';
+  if(Array.isArray(run)) return '<ul>' + run.map(x => `<li>${md(x)}</li>`).join('') + '</ul>';
+  return md(run);
 }
 
 function renderRunlog(){
@@ -226,10 +241,52 @@ function renderRunlog(){
   if(!a.run && !qa.length){ $('#runlog').innerHTML = ''; return; }
   $('#runlog').innerHTML = `<div class="runlog">
     <b>本期產出紀錄</b>
-    ${a.run ? esc(a.run) : ''}
+    ${runHtml(a.run)}
     ${qa.length ? `<div class="qa">資料品質旗標（單日跳動異常，待人工覆核）：<br>` +
       qa.map(f => `· ${esc(f.series)}　${esc(f.date)}　${f.pct>0?'+':''}${esc(f.pct)}%　z=${esc(f.z)}`).join('<br>') + `</div>` : ''}
   </div>`;
+}
+
+/* 手機版圖例：chartkit 產的圖例是「頂部置中」、縱軸標題在左上角。圖寬不到 560px 時兩者會疊在一起
+   （2026-12-16 盤點：650 張互動圖有 566 張同時有圖例與縱軸標題）。這裡只在前端改顯示，不動 data/*.json：
+   圖例靠左、排不下就換行（不用捲動翻頁，讀者才看得到每條線是什麼），繪圖區依圖例行數往下移，
+   讓縱軸標題落在圖例下方。行數用 canvas 量字寬估算（字型要跟 ECharts 一樣用 sans-serif）：圖例一項＝圖示 25＋間距 5＋文字寬，項與項隔 12。 */
+const LEGEND_ROW = 24;   // 實測圖例每行約 24px（三行底緣在 74px）
+let _measure;
+function legendRows(names, w){
+  _measure = _measure || document.createElement('canvas').getContext('2d');
+  _measure.font = '12px sans-serif';   // 與 ECharts 圖例預設字型相同，量出來的寬度才對得上
+  let rows = 1, x = 0;
+  names.forEach(n => {
+    const iw = 30 + _measure.measureText(String(n)).width;
+    if(x > 0 && x + iw > w){ rows++; x = 0; }
+    x += iw + 12;
+  });
+  return rows;
+}
+function narrowOption(o, w){
+  if(!o || !o.legend || w >= 560) return o;
+  const m = JSON.parse(JSON.stringify(o));
+  const names = [...new Set((m.series || []).map(x => x.name).filter(Boolean))];
+  const rows = legendRows(names, w - 16);
+  m.legend = Object.assign({}, m.legend, {type:'plain', top:0, left:8, right:8, itemGap:12});
+  (Array.isArray(m.grid) ? m.grid : [m.grid = m.grid || {}]).forEach(g => {
+    g.top = (Number.isFinite(g.top) ? g.top : 60) + LEGEND_ROW * rows; });
+  return m;
+}
+/* 第二段：讀 ECharts 實際排出來的圖例底緣，再定繪圖區頂端（估算偶爾差一行，量的才準）。
+   縱軸標題連同 nameGap 需要約 30px，所以頂端＝圖例底緣＋30，且不低於原本的值。
+   讀圖例位置用到 ECharts 內部的 _componentsViews；網站把 ECharts 固定在 5.5.0，讀不到時沿用第一段的估算。 */
+function fitLegend(inst, o, w){
+  if(!o || !o.legend || w >= 560 || Array.isArray(o.grid)) return;
+  try{
+    const v = (inst._componentsViews || []).find(x => x && x.type && x.type.indexOf('legend') === 0);
+    if(!v) return;
+    const r = v.group.getBoundingRect(), bottom = v.group.y + r.y + r.height;
+    if(!(bottom > 0)) return;
+    const base = (o.grid && Number.isFinite(o.grid.top)) ? o.grid.top : 60;
+    inst.setOption({grid:{top: Math.max(base, Math.ceil(bottom) + 30)}});
+  }catch(e){ /* 沿用估算 */ }
 }
 
 addEventListener('resize', () => INSTANCES.forEach(i => i.resize()));
