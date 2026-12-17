@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-16T03:38:32+00:00",
+ "updated": "2026-12-17T03:55:25+00:00",
  "days": [
+  {
+   "date": "2026-12-17",
+   "weekday": "四",
+   "headline": "費半大漲成常態，曲線前平後陡，油價拖累能源股",
+   "charts": 5,
+   "themes": [
+    "AI 與半導體",
+    "台灣",
+    "央行、利率與匯率",
+    "美股與財報",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries"
+   ],
+   "file": "data/2026-12-17.json"
+  },
   {
    "date": "2026-12-16",
    "weekday": "三",
@@ -2457,6 +2475,6 @@
    ]
   }
  ],
- "updatedLabel": "12/16 11:38",
- "count": 131
+ "updatedLabel": "12/17 11:55",
+ "count": 132
 }
