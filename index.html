@@ -222,6 +222,7 @@ function render(){
     const inst = echarts.init(el, null, {renderer:'canvas'});
     inst.setOption(narrowOption(c.option, el.clientWidth));
     fitLegend(inst, c.option, el.clientWidth);
+    stackMarkLabels(inst, c.option);
     INSTANCES.push(inst);
   });
 }
@@ -287,6 +288,51 @@ function fitLegend(inst, o, w){
     const base = (o.grid && Number.isFinite(o.grid.top)) ? o.grid.top : 60;
     inst.setOption({grid:{top: Math.max(base, Math.ceil(bottom) + 30)}});
   }catch(e){ /* 沿用估算 */ }
+}
+
+/* 垂直標註線的標籤錯層（2026-12-16）：兩條線靠太近時，標籤會疊在一起（手機 570 張裡有 120 張，電腦版 20 張）。
+   做法：量每個標籤畫在哪、多寬，由左到右排；跟同一層前一個標籤會撞到，就往上一層（每層 13px），
+   繪圖區頂端再往下移「多出的層數 × 13px」。只動顯示，不動 data/*.json；沒有相撞的圖完全不變。 */
+const MARK_ROW = 13;
+function stackMarkLabels(inst, o){
+  if(!o || !Array.isArray(o.series)) return;
+  const ctx = (_measure = _measure || document.createElement('canvas').getContext('2d'));
+  const marks = [];
+  o.series.forEach((s, si) => ((s.markLine || {}).data || []).forEach((p, di) => {
+    if(!p || p.xAxis == null || !p.label || p.label.formatter == null) return;
+    const x = inst.convertToPixel({xAxisIndex: 0}, p.xAxis);
+    if(!Number.isFinite(x)) return;
+    ctx.font = (p.label.fontSize || 12) + 'px sans-serif';
+    marks.push({si, di, x, w: ctx.measureText(String(p.label.formatter)).width});
+  }));
+  if(marks.length < 2) return;
+  marks.sort((a, b) => a.x - b.x);
+  /* 每一層記下已被佔用的水平區段。縱軸標題畫在繪圖區頂端上方約 15–27px，正好是第 1 層標籤的高度，
+     所以先把標題記進第 1 層；被擠上去的標籤才不會壓到「%」「殖利率（%）」這類標題。
+     讀標題位置用 ECharts 內部的顯示清單，讀不到就略過。 */
+  const used = [[], []];
+  try{
+    const names = new Set([].concat(o.yAxis || []).map(y => y && y.name).filter(Boolean).map(String));
+    inst.getZr().storage.getDisplayList(true).forEach(e => {
+      if(!e.style || !names.has(e.style.text)) return;
+      const r = e.getBoundingRect().clone(); if(e.transform) r.applyTransform(e.transform);
+      used[1].push([r.x, r.x + r.width]);
+    });
+  }catch(e){}
+  const free = (lv, a, b) => !(used[lv] || []).some(([x0, x1]) => a < x1 + 6 && b > x0 - 6);
+  let levels = 1;
+  marks.forEach(m => {
+    const a = m.x - m.w / 2, b = m.x + m.w / 2;
+    let lv = 0;
+    while(!free(lv, a, b)) lv++;
+    (used[lv] = used[lv] || []).push([a, b]); m.lv = lv; levels = Math.max(levels, lv + 1);
+  });
+  if(levels < 2) return;                  // 沒有相撞
+  const series = o.series.map(s => s.markLine ? {markLine: {data: JSON.parse(JSON.stringify(s.markLine.data))}} : {});
+  marks.forEach(m => { if(m.lv){ const p = series[m.si].markLine.data[m.di];
+    p.label = Object.assign({}, p.label, {distance: 5 + m.lv * MARK_ROW}); } });
+  const top = inst.getModel().getComponent('grid').coordinateSystem.getRect().y;
+  inst.setOption({series, grid: {top: Math.round(top) + (levels - 1) * MARK_ROW}});
 }
 
 addEventListener('resize', () => INSTANCES.forEach(i => i.resize()));
