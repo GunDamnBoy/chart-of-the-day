@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-17T03:55:25+00:00",
+ "updated": "2026-12-18T03:39:25+00:00",
  "days": [
+  {
+   "date": "2026-12-18",
+   "weekday": "五",
+   "headline": "費半兩天漲 15%，台股反彈未改跌勢，信用壓力往上移",
+   "charts": 5,
+   "themes": [
+    "AI 與半導體",
+    "台灣",
+    "央行、利率與匯率",
+    "黃金",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "waterfall"
+   ],
+   "file": "data/2026-12-18.json"
+  },
   {
    "date": "2026-12-17",
    "weekday": "四",
@@ -2475,6 +2493,6 @@
    ]
   }
  ],
- "updatedLabel": "12/17 11:55",
- "count": 132
+ "updatedLabel": "12/18 11:39",
+ "count": 133
 }
