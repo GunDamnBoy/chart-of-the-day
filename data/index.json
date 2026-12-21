@@ -1,7 +1,25 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-20T03:40:05+00:00",
+ "updated": "2026-12-21T03:39:45+00:00",
  "days": [
+  {
+   "date": "2026-12-21",
+   "weekday": "一",
+   "headline": "那指三天漲 7.7%，韓股半年跌四成，美債兩天升 15 基點",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "AI 與半導體",
+    "能源與原物料",
+    "亞太（韓國、印度、東南亞）",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-21.json"
+  },
   {
    "date": "2026-12-20",
    "weekday": "日",
@@ -2530,6 +2548,6 @@
    ]
   }
  ],
- "updatedLabel": "12/20 11:40",
- "count": 135
+ "updatedLabel": "12/21 11:39",
+ "count": 136
 }
