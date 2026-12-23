@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-22T03:38:30+00:00",
+ "updated": "2026-12-23T03:37:47+00:00",
  "days": [
+  {
+   "date": "2026-12-23",
+   "weekday": "三",
+   "headline": "晶片跌、能源漲，黃金輸給殖利率，今晚看核心 PCE",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "能源與原物料",
+    "黃金",
+    "央行、利率與匯率",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries",
+    "scatter"
+   ],
+   "file": "data/2026-12-23.json"
+  },
   {
    "date": "2026-12-22",
    "weekday": "二",
@@ -2566,6 +2585,6 @@
    ]
   }
  ],
- "updatedLabel": "12/22 11:38",
- "count": 137
+ "updatedLabel": "12/23 11:37",
+ "count": 138
 }
