@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-23T03:37:47+00:00",
+ "updated": "2026-12-24T03:36:32+00:00",
  "days": [
+  {
+   "date": "2026-12-24",
+   "weekday": "四",
+   "headline": "核心 PCE 三年新高，台股大跌變密，信用市場沒跟著慌",
+   "charts": 5,
+   "themes": [
+    "央行、利率與匯率",
+    "台灣",
+    "美股與財報",
+    "信用債",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar",
+    "scatter"
+   ],
+   "file": "data/2026-12-24.json"
+  },
   {
    "date": "2026-12-23",
    "weekday": "三",
@@ -2585,6 +2604,6 @@
    ]
   }
  ],
- "updatedLabel": "12/23 11:37",
- "count": 138
+ "updatedLabel": "12/24 11:36",
+ "count": 139
 }
