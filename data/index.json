@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-24T03:36:32+00:00",
+ "updated": "2026-12-25T03:37:13+00:00",
  "days": [
+  {
+   "date": "2026-12-25",
+   "weekday": "五",
+   "headline": "大盤與信用回穩，記憶體股與 CCC 級債還沒跟上",
+   "charts": 5,
+   "themes": [
+    "AI 與半導體",
+    "歐洲",
+    "美股與財報",
+    "央行、利率與匯率",
+    "信用債"
+   ],
+   "kinds": [
+    "timeseries",
+    "grouped_bar",
+    "scatter"
+   ],
+   "file": "data/2026-12-25.json"
+  },
   {
    "date": "2026-12-24",
    "weekday": "四",
@@ -2604,6 +2623,6 @@
    ]
   }
  ],
- "updatedLabel": "12/24 11:36",
- "count": 139
+ "updatedLabel": "12/25 11:37",
+ "count": 140
 }
