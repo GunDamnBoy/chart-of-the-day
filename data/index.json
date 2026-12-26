@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-25T03:37:13+00:00",
+ "updated": "2026-12-26T03:37:10+00:00",
  "days": [
+  {
+   "date": "2026-12-26",
+   "weekday": "六",
+   "headline": "標普急彈 7%，領漲的類股換了，黃金沒有擋住跌勢",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "金融、併購與企業",
+    "日本",
+    "黃金",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries",
+    "scatter"
+   ],
+   "file": "data/2026-12-26.json"
+  },
   {
    "date": "2026-12-25",
    "weekday": "五",
@@ -2623,6 +2642,6 @@
    ]
   }
  ],
- "updatedLabel": "12/25 11:37",
- "count": 140
+ "updatedLabel": "12/26 11:37",
+ "count": 141
 }
