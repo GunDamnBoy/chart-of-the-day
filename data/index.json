@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-27T03:38:55+00:00",
+ "updated": "2026-12-28T03:38:10+00:00",
  "days": [
+  {
+   "date": "2026-12-28",
+   "weekday": "一",
+   "headline": "中國 ETF 反彈到 50 日均線前，能源股比油價撐得住",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "中國",
+    "亞太（韓國、印度、東南亞）",
+    "能源與原物料",
+    "央行、利率與匯率"
+   ],
+   "kinds": [
+    "scatter",
+    "timeseries",
+    "grouped_bar"
+   ],
+   "file": "data/2026-12-28.json"
+  },
   {
    "date": "2026-12-27",
    "weekday": "日",
@@ -2661,6 +2680,6 @@
    ]
   }
  ],
- "updatedLabel": "12/27 11:38",
- "count": 142
+ "updatedLabel": "12/28 11:38",
+ "count": 143
 }

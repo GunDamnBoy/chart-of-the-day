@@ -1,6 +1,6 @@
 {
- "started": "2026-12-27T11:00:06+08:00",
- "finished": "2026-12-27T11:02:33+08:00",
+ "started": "2026-12-28T11:00:05+08:00",
+ "finished": "2026-12-28T11:03:03+08:00",
  "host": "Mac-mini.local",
  "requested": 56,
  "ok": 44,
@@ -273,15 +273,15 @@
    "monthly": false
   },
   {
-   "id": "VIXCLS",
-   "n": 3046,
-   "last": "2026-12-23",
-   "monthly": false
-  },
-  {
    "id": "DEXJPUS",
    "n": 2990,
    "last": "2026-12-18",
+   "monthly": false
+  },
+  {
+   "id": "VIXCLS",
+   "n": 3046,
+   "last": "2026-12-23",
    "monthly": false
   }
  ],
