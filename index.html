@@ -222,6 +222,7 @@ function render(){
     const inst = echarts.init(el, null, {renderer:'canvas'});
     inst.setOption(narrowOption(c.option, el.clientWidth));
     fitLegend(inst, c.option, el.clientWidth);
+    fitAxisNames(inst, c.option);
     stackMarkLabels(inst, c.option);
     placePointLabels(inst, c.option);
     INSTANCES.push(inst);
@@ -291,6 +292,30 @@ function fitLegend(inst, o, w){
   }catch(e){ /* 沿用估算 */ }
 }
 
+/* 縱軸標題不出畫布（2026-12-29）：ECharts 把標題置中放在軸線上方，標題一長，左右就被畫布切掉。
+   量實際位置，超出多少就往內推多少（置中文字的左內距每加 2 移 1）；比畫布還寬才縮字級。沒有超出的圖完全不變。 */
+function fitAxisNames(inst, o){
+  const axes = [].concat((o && o.yAxis) || []); if(!axes.some(y => y && y.name)) return;
+  const W = inst.getWidth(), EDGE = 4, done = new Set();
+  try{
+    const list = inst.getZr().storage.getDisplayList(true).filter(e => e.style && e.style.text != null).map(e => {
+      const r = e.getBoundingRect().clone(); if(e.transform) r.applyTransform(e.transform);
+      return {t: String(e.style.text), a: r.x, b: r.x + r.width}; });
+    const fix = axes.map((y, i) => {
+      if(!y || !y.name) return {};
+      const same = list.filter(r => r.t === String(y.name) && !done.has(r)).sort((p, q) => i ? q.b - p.b : p.a - q.a)[0];
+      if(!same) return {};
+      done.add(same);
+      if(same.a >= 0 && same.b <= W) return {};
+      const w = same.b - same.a, room = W - 2 * EDGE, size = w > room ? Math.max(9, Math.floor(12 * room / w)) : 12;
+      const half = w * size / 12 / 2, mid = (same.a + same.b) / 2;
+      const d = Math.max(EDGE + half, Math.min(W - EDGE - half, mid)) - mid;
+      return {nameTextStyle: Object.assign({}, y.nameTextStyle, {fontSize: size, padding: d >= 0 ? [0, 0, 0, 2 * d] : [0, -2 * d, 0, 0]})};
+    });
+    if(fix.some(f => f.nameTextStyle)) inst.setOption({yAxis: fix});
+  }catch(e){ /* 讀不到就維持原樣 */ }
+}
+
 /* 垂直標註線標籤的避讓（2026-12-16 錯層；2026-12-29 起也避開軸標題、圖例、刻度數字）。
    ① 兩個標籤互撞：後一個往上一層（每層 13px）。
    ② 標籤伸到縱軸刻度數字上方或畫布外：改成從線的內側起排。
@@ -310,8 +335,9 @@ function stackMarkLabels(inst, o){
     if(!Number.isFinite(x)) return;
     marks.push({si, di, x, w: textW(p.label.formatter, (p.label.fontSize || 12) + 'px sans-serif')});
   }));
-  if(!marks.length) return;
-  const rect = inst.getModel().getComponent('grid').coordinateSystem.getRect();
+  const gm = inst.getModel().getComponent('grid');
+  if(!gm || !gm.coordinateSystem) return;      // 沒有直角座標（gauge）
+  const rect = gm.coordinateSystem.getRect();
   const right = rect.x + rect.width;
   let texts = [];
   try{
