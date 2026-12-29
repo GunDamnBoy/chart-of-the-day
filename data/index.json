@@ -1,7 +1,27 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-28T03:38:10+00:00",
+ "updated": "2026-12-29T03:39:33+00:00",
  "days": [
+  {
+   "date": "2026-12-29",
+   "weekday": "二",
+   "headline": "空襲古巴首日黃金反跌，台股 20 日均量降到今年最低",
+   "charts": 5,
+   "themes": [
+    "地緣政治（中東與戰事）",
+    "AI 與半導體",
+    "央行、利率與匯率",
+    "日本",
+    "台灣"
+   ],
+   "kinds": [
+    "heatmap",
+    "scatter",
+    "grouped_bar",
+    "timeseries"
+   ],
+   "file": "data/2026-12-29.json"
+  },
   {
    "date": "2026-12-28",
    "weekday": "一",
@@ -2680,6 +2700,6 @@
    ]
   }
  ],
- "updatedLabel": "12/28 11:38",
- "count": 143
+ "updatedLabel": "12/29 11:39",
+ "count": 144
 }
