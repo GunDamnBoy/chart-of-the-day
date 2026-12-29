@@ -223,6 +223,7 @@ function render(){
     inst.setOption(narrowOption(c.option, el.clientWidth));
     fitLegend(inst, c.option, el.clientWidth);
     stackMarkLabels(inst, c.option);
+    placePointLabels(inst, c.option);
     INSTANCES.push(inst);
   });
 }
@@ -290,49 +291,122 @@ function fitLegend(inst, o, w){
   }catch(e){ /* 沿用估算 */ }
 }
 
-/* 垂直標註線的標籤錯層（2026-12-16）：兩條線靠太近時，標籤會疊在一起（手機 570 張裡有 120 張，電腦版 20 張）。
-   做法：量每個標籤畫在哪、多寬，由左到右排；跟同一層前一個標籤會撞到，就往上一層（每層 13px），
-   繪圖區頂端再往下移「多出的層數 × 13px」。只動顯示，不動 data/*.json；沒有相撞的圖完全不變。 */
+/* 垂直標註線標籤的避讓（2026-12-16 錯層；2026-12-29 起也避開軸標題、圖例、刻度數字）。
+   ① 兩個標籤互撞：後一個往上一層（每層 13px）。
+   ② 標籤伸到縱軸刻度數字上方或畫布外：改成從線的內側起排。
+   ③ 軸標題的水平範圍碰到標籤：標題抬到那幾層標籤之上。
+   ④ 標籤或軸標題的水平範圍碰到圖例：繪圖區頂端往下移到讓得開為止。不分圖寬。
+   只動顯示，不動 data/*.json；沒有相撞的圖完全不變。
+   軸標題與圖例的位置讀 ECharts 內部物件（網站固定在 5.5.0），讀不到就只做 ① ②。 */
 const MARK_ROW = 13;
+const textW = (t, font) => { _measure = _measure || document.createElement('canvas').getContext('2d');
+  _measure.font = font; return _measure.measureText(String(t)).width; };
 function stackMarkLabels(inst, o){
-  if(!o || !Array.isArray(o.series)) return;
-  const ctx = (_measure = _measure || document.createElement('canvas').getContext('2d'));
+  if(!o || !Array.isArray(o.series) || Array.isArray(o.grid)) return;
   const marks = [];
   o.series.forEach((s, si) => ((s.markLine || {}).data || []).forEach((p, di) => {
     if(!p || p.xAxis == null || !p.label || p.label.formatter == null) return;
     const x = inst.convertToPixel({xAxisIndex: 0}, p.xAxis);
     if(!Number.isFinite(x)) return;
-    ctx.font = (p.label.fontSize || 12) + 'px sans-serif';
-    marks.push({si, di, x, w: ctx.measureText(String(p.label.formatter)).width});
+    marks.push({si, di, x, w: textW(p.label.formatter, (p.label.fontSize || 12) + 'px sans-serif')});
   }));
-  if(marks.length < 2) return;
-  marks.sort((a, b) => a.x - b.x);
-  /* 每一層記下已被佔用的水平區段。縱軸標題畫在繪圖區頂端上方約 15–27px，正好是第 1 層標籤的高度，
-     所以先把標題記進第 1 層；被擠上去的標籤才不會壓到「%」「殖利率（%）」這類標題。
-     讀標題位置用 ECharts 內部的顯示清單，讀不到就略過。 */
-  const used = [[], []];
+  if(!marks.length) return;
+  const rect = inst.getModel().getComponent('grid').coordinateSystem.getRect();
+  const right = rect.x + rect.width;
+  let texts = [];
   try{
-    const names = new Set([].concat(o.yAxis || []).map(y => y && y.name).filter(Boolean).map(String));
-    inst.getZr().storage.getDisplayList(true).forEach(e => {
-      if(!e.style || !names.has(e.style.text)) return;
+    texts = inst.getZr().storage.getDisplayList(true).filter(e => e.style && e.style.text != null && !e.ignore).map(e => {
       const r = e.getBoundingRect().clone(); if(e.transform) r.applyTransform(e.transform);
-      used[1].push([r.x, r.x + r.width]);
-    });
+      return {t: String(e.style.text), a: r.x, b: r.x + r.width, y: r.y, h: r.height}; });
   }catch(e){}
-  const free = (lv, a, b) => !(used[lv] || []).some(([x0, x1]) => a < x1 + 6 && b > x0 - 6);
-  let levels = 1;
+  /* 最上面那一格刻度數字：在繪圖區左右兩側、垂直中心貼著繪圖區頂端 */
+  const ticks = texts.filter(r => Math.abs(r.y + r.h / 2 - rect.y) < 9 && (r.b <= rect.x || r.a >= right));
   marks.forEach(m => {
-    const a = m.x - m.w / 2, b = m.x + m.w / 2;
-    let lv = 0;
-    while(!free(lv, a, b)) lv++;
-    (used[lv] = used[lv] || []).push([a, b]); m.lv = lv; levels = Math.max(levels, lv + 1);
+    m.a = m.x - m.w / 2; m.b = m.x + m.w / 2;
+    const bad = ticks.filter(r => m.a < r.b && m.b > r.a);
+    if((m.a < 0 || bad.some(r => r.b <= rect.x)) && m.x + m.w <= inst.getWidth()){ m.align = 'left'; m.a = m.x; m.b = m.x + m.w; }
+    else if(m.b > inst.getWidth() || bad.some(r => r.a >= right)){ m.align = 'right'; m.a = m.x - m.w; m.b = m.x; }
   });
-  if(levels < 2) return;                  // 沒有相撞
+  marks.sort((p, q) => p.a - q.a);
+  const hit = (a, b, c, d) => a < d + 6 && b > c - 6;
+  const used = [];
+  marks.forEach(m => {
+    let lv = 0;
+    while((used[lv] || []).some(([c, d]) => hit(m.a, m.b, c, d))) lv++;
+    (used[lv] = used[lv] || []).push([m.a, m.b]); m.lv = lv;
+  });
+  /* 每個東西從繪圖區頂端往上佔多高：標籤第 lv 層佔到 5＋(lv+1)×13，軸標題佔到 nameGap＋13。 */
+  const blocks = marks.map(m => [m.a, m.b, 5 + (m.lv + 1) * MARK_ROW]);
+  const axes = [].concat(o.yAxis || []), gaps = axes.map(() => null);
+  let legend = null;
+  try{
+    axes.forEach((y, i) => {
+      if(!y || !y.name) return;
+      const at = i ? right : rect.x;
+      const r = texts.find(r => r.t === String(y.name) && r.a - 2 <= at && r.b + 2 >= at && r.y < rect.y);
+      if(!r) return;
+      const {a, b} = r, base = Number.isFinite(y.nameGap) ? y.nameGap : 15;
+      const top = Math.max(0, ...marks.filter(m => hit(m.a, m.b, a, b)).map(m => 5 + (m.lv + 1) * MARK_ROW));
+      const gap = top ? Math.max(base, top + 2) : base;
+      if(gap > base) gaps[i] = gap;
+      blocks.push([a, b, gap + MARK_ROW]);
+    });
+    const v = o.legend && (inst._componentsViews || []).find(x => x && x.type && x.type.indexOf('legend') === 0);
+    if(v){ const r = v.group.getBoundingRect(); legend = [v.group.x + r.x, v.group.x + r.x + r.width, v.group.y + r.y + r.height]; }
+  }catch(e){}
+  let top = rect.y;
+  blocks.forEach(([a, b, h]) => { top = Math.max(top, h + 1);
+    if(legend && legend[2] > 0 && hit(a, b, legend[0], legend[1])) top = Math.max(top, Math.ceil(legend[2]) + h - 3); });
+  const moved = marks.some(m => m.lv || m.align), raised = gaps.some(g => g != null);
+  if(!moved && !raised && top <= rect.y) return;                  // 沒有相撞
   const series = o.series.map(s => s.markLine ? {markLine: {data: JSON.parse(JSON.stringify(s.markLine.data))}} : {});
-  marks.forEach(m => { if(m.lv){ const p = series[m.si].markLine.data[m.di];
-    p.label = Object.assign({}, p.label, {distance: 5 + m.lv * MARK_ROW}); } });
-  const top = inst.getModel().getComponent('grid').coordinateSystem.getRect().y;
-  inst.setOption({series, grid: {top: Math.round(top) + (levels - 1) * MARK_ROW}});
+  marks.forEach(m => { const p = series[m.si].markLine.data[m.di];
+    if(m.lv) p.label = Object.assign({}, p.label, {distance: 5 + m.lv * MARK_ROW});
+    if(m.align) p.label = Object.assign({}, p.label, {align: m.align}); });
+  const opt = {series, grid: {top: Math.round(top)}};
+  if(raised) opt.yAxis = gaps.map(g => g == null ? {} : {nameGap: g});
+  inst.setOption(opt);
+}
+
+/* 散點圖的點名避讓（2026-12-29）：chartkit 把點名一律放在圓點正上方，點靠得近時名字會疊在一起。
+   由上而下逐點試「上、右、左、下、四個斜角」，每個方向再往外退兩段，選不壓到其他名字與圓點的最前面一個。
+   名字之間、名字與強調點都沒有相撞的圖完全不變。 */
+function placePointLabels(inst, o){
+  if(!o || !Array.isArray(o.series)) return;
+  const P = [];
+  o.series.forEach((s, si) => { if(s.type !== 'scatter' || !s.label || !s.label.show) return;
+    const L = s.label, h = L.fontSize || 12, r = (typeof s.symbolSize === 'number' ? s.symbolSize : 10) / 2;
+    (s.data || []).forEach((d, di) => {
+      if(!d || !d.name || !Array.isArray(d.value)) return;
+      const c = inst.convertToPixel({xAxisIndex: 0, yAxisIndex: 0}, d.value);
+      if(!c || !c.every(Number.isFinite)) return;
+      P.push({si, di, x: c[0], y: c[1], s: r, h, right: L.position === 'right',
+        w: textW(d.name, `${L.fontWeight || 'normal'} ${h}px sans-serif`)});
+    });
+  });
+  if(P.length < 2) return;
+  const W = inst.getWidth(), dots = P.map(p => ({x: p.x - p.s, y: p.y - p.s, w: 2 * p.s, h: 2 * p.s, p}));
+  const ov = (a, b) => a.x < b.x + b.w + 1 && a.x + a.w > b.x - 1 && a.y < b.y + b.h && a.y + a.h > b.y;
+  const now = P.map(p => ({x: p.right ? p.x + p.s + 5 : p.x - p.w / 2, y: p.right ? p.y - p.h / 2 : p.y - p.s - 5 - p.h, w: p.w, h: p.h, p}));
+  const bad = r => r.x < 0 || r.x + r.w > W || r.y < 0;
+  if(!now.some((r, i) => bad(r) || now.some((q, k) => k > i && ov(r, q)) || dots.some(q => q.p !== r.p && ov(r, q)))) return;
+  const put = [], G = 4;
+  P.sort((a, b) => a.y - b.y).forEach(p => {
+    const C = [];
+    [0, 14, 28].forEach(e => C.push([-p.w / 2, -p.s - G - p.h - e], [p.s + G + e, -p.h / 2], [-p.s - G - p.w - e, -p.h / 2], [-p.w / 2, p.s + G + e],
+      [p.s + e, -p.s - p.h - e / 2], [-p.s - p.w - e, -p.s - p.h - e / 2], [p.s + e, p.s + e / 2], [-p.s - p.w - e, p.s + e / 2]));
+    let best = null, low = Infinity;
+    C.forEach(([dx, dy], i) => {
+      const r = {x: p.x + dx, y: p.y + dy, w: p.w, h: p.h};
+      const k = i * .01 + (r.x < 2 || r.x + r.w > W - 2 || r.y < 2 ? 50 : 0) + 20 * put.filter(q => ov(r, q)).length + 10 * dots.filter(q => ov(r, q)).length;
+      if(k < low){ low = k; best = {r, dx, dy}; }
+    });
+    put.push(best.r); p.best = best;
+  });
+  const series = o.series.map(s => s.type === 'scatter' && s.label && s.label.show ? {data: s.data.slice()} : {});
+  P.forEach(p => { const d = o.series[p.si].data[p.di];
+    series[p.si].data[p.di] = Object.assign({}, d, {label: Object.assign({}, d.label, {position: [p.best.dx + p.s, p.best.dy + p.s]})}); });
+  inst.setOption({series});
 }
 
 addEventListener('resize', () => INSTANCES.forEach(i => i.resize()));
