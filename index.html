@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日五圖 · Chart of the Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <style>
 /* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」；本站站色 橘 #ff7a1a）
    VOICE: 晨間交班單，結論先行，一句一件事
@@ -84,9 +84,14 @@ footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:900px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five a:last-child{grid-column:span 2}}
 @media(max-width:600px){.nav{margin-left:0;width:100%}.nav select{flex:1}.ch{padding:16px 16px 4px}.chartbox,.takeaway,.sowhat{margin-left:16px;margin-right:16px}.body,.watch,.cf{padding-left:16px;padding-right:16px}}
 </style>
+<link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="skin.css?v=2"><meta name="theme-color" content="#ff8a2b">
 </head>
 <body>
-<header class="band top">
+<!-- 2026-12-30 改版：首屏「懸浮的圖」。stage.css、stage.js 是共用鏡頭，scene.js 是造型，skin.css 是下半頁外觀 -->
+<section class="s-stage" aria-label="今天的五張圖"><div class="s-view k-hero" id="sview"><canvas role="img" aria-label="五張圖懸浮在橘色空間裡，後面排著過去每一期的圖。"></canvas></div>
+<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">每日五圖</span><nav id="nav"></nav></div>
+<h2 class="s-h1" id="h1"><span>讀取中</span></h2><div class="s-ld"><p><span id="lead"></span><small id="date"></small></p><div class="s-big"><b class="s-n" id="big">—</b><span id="bigt">張圖，往裡走一張一張看</span></div></div></div></div></section>
+<header class="band top" id="full">
   <div class="wrap">
     <div class="mast">
       <div class="logo">每日五圖<small>Chart of the Day</small></div>
@@ -439,5 +444,8 @@ addEventListener('resize', () => INSTANCES.forEach(i => i.resize()));
 boot().catch(e => { $('#charts').innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`; });
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="stage.js?v=1"></script>
+<script src="scene.js?v=2"></script>
 </body>
 </html>
