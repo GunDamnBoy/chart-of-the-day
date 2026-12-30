@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-29T03:39:33+00:00",
+ "updated": "2026-12-30T03:37:20+00:00",
  "days": [
+  {
+   "date": "2026-12-30",
+   "weekday": "三",
+   "headline": "標普出現死亡交叉，黃金跌回低點旁，美光連跌七天",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "黃金",
+    "信用債",
+    "央行、利率與匯率",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "timeseries",
+    "scatter"
+   ],
+   "file": "data/2026-12-30.json"
+  },
   {
    "date": "2026-12-29",
    "weekday": "二",
@@ -2700,6 +2719,6 @@
    ]
   }
  ],
- "updatedLabel": "12/29 11:39",
- "count": 144
+ "updatedLabel": "12/30 11:37",
+ "count": 145
 }
