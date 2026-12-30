@@ -36,7 +36,7 @@ jobs:
       - name: 準備要部署的檔案
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html stage.css skin.css stage.js scene.js fallback.jpg _site/   # 2026-12-30 改版：首屏造型五個檔
           cp -R data _site/
           cp -R charts _site/
           du -sh _site
