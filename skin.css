@@ -10,3 +10,6 @@ h1{font-size:clamp(30px,4.4vw,72px);line-height:1.14;margin:10px 0 16px}.stand{f
 .takeaway,.body,.sowhat,.watch,.cf,.chartbox{margin-left:0;margin-right:0;padding-left:0;padding-right:0}.takeaway{background:none;font-size:clamp(18px,1.6vw,24px);line-height:1.65;max-width:42em}.chartbox{border:0;padding:14px}.sowhat{border:0;font-size:17px;max-width:46em}.body p{font-size:16px;max-width:46em}.cf{border-top:1px solid var(--line)}.tag{background:none;padding:0 14px 0 0}.runlog{border:0;border-top:1px solid var(--line);padding:20px 0}
 @media(max-width:600px){.ch,.takeaway,.body,.sowhat,.watch,.cf{padding-left:0;padding-right:0;margin-left:0;margin-right:0}.chartbox{margin-left:calc(var(--gx)*-1);margin-right:calc(var(--gx)*-1);padding:8px}.five{gap:22px 18px}}
 @media(min-width:900px){.s-pan{width:clamp(300px,29vw,440px)}.s-pan h2{font-size:clamp(28px,2.9vw,52px)}.s-view:not(.k-hero):not(.k-all)::before,.s-view.k-hero::before{background:none}}
+/* 長標題換行，不壓到圖 */
+@media(min-width:900px){.s-h1.l,.s-h1.m{max-width:43vw}}
+@media(max-width:899px){.s-h1.l{font-size:clamp(26px,7.2vw,50px)}}
