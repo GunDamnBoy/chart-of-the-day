@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2026-12-30T03:37:20+00:00",
+ "updated": "2026-12-31T03:38:28+00:00",
  "days": [
+  {
+   "date": "2026-12-31",
+   "weekday": "四",
+   "headline": "標普今年只小贏國庫券，AI 股 6 月底以來全數下跌",
+   "charts": 5,
+   "themes": [
+    "美股與財報",
+    "台灣",
+    "央行、利率與匯率",
+    "AI 與半導體",
+    "能源與原物料"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "scatter",
+    "timeseries"
+   ],
+   "file": "data/2026-12-31.json"
+  },
   {
    "date": "2026-12-30",
    "weekday": "三",
@@ -2719,6 +2738,6 @@
    ]
   }
  ],
- "updatedLabel": "12/30 11:37",
- "count": 145
+ "updatedLabel": "12/31 11:38",
+ "count": 146
 }
