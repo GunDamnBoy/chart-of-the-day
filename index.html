@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日五圖 · Chart of the Day</title>
+<title>顯影 Exposure｜市場圖表日報</title>
+<meta name="apple-mobile-web-app-title" content="顯影">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0h64v64H0z' fill='%23ff7a1a'/%3E%3Cpath d='M22 9h34v34H22z' fill='%23ffc69a'/%3E%3Cpath d='M8 20h36v36H8z' fill='%23fff'/%3E%3Cpath d='M15 49V37m11 12V28m11 21V41' stroke='%237a2c00' stroke-width='6.5'/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
@@ -85,17 +86,17 @@ footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:900px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five a:last-child{grid-column:span 2}}
 @media(max-width:600px){.nav{margin-left:0;width:100%}.nav select{flex:1}.ch{padding:16px 16px 4px}.chartbox,.takeaway,.sowhat{margin-left:16px;margin-right:16px}.body,.watch,.cf{padding-left:16px;padding-right:16px}}
 </style>
-<link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="skin.css?v=3"><meta name="theme-color" content="#ff8a2b">
+<link rel="stylesheet" href="stage.css?v=2"><link rel="stylesheet" href="skin.css?v=3"><meta name="theme-color" content="#ff8a2b">
 </head>
 <body>
 <!-- 2026-12-30 改版：首屏「懸浮的圖」。stage.css、stage.js 是共用鏡頭，scene.js 是造型，skin.css 是下半頁外觀 -->
 <section class="s-stage" aria-label="今天的五張圖"><div class="s-view k-hero" id="sview"><canvas role="img" aria-label="五張圖懸浮在橘色空間裡，後面排著過去每一期的圖。"></canvas></div>
-<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">每日五圖</span><nav id="nav"></nav></div>
+<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">顯影 <i>Exposure</i><small>市場圖表日報</small></span><nav id="nav"></nav></div>
 <h2 class="s-h1" id="h1"><span>讀取中</span></h2><div class="s-ld"><p><span id="lead"></span><small id="date"></small></p><div class="s-big"><b class="s-n" id="big">—</b><span id="bigt">張圖，往裡走一張一張看</span></div></div></div></div></section>
 <header class="band top" id="full">
   <div class="wrap">
     <div class="mast">
-      <div class="logo">每日五圖<small>Chart of the Day</small></div>
+      <div class="logo">顯影<small>Exposure｜市場圖表日報</small></div>
       <div class="nav">
         <button id="prev" type="button">← 前一期</button>
         <select id="daypick" aria-label="選擇日期"></select>
@@ -118,8 +119,8 @@ footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
 </main>
 
 <footer class="band"><div class="wrap">
-  每日五圖 · 圖表由公開資料自行重製，非轉載。資料來源標註於各圖頁尾。<br>
-  上游：投顧知識庫每日儀表板；下游：主題匯流訊號報、House View。
+  顯影 Exposure · 圖表由公開資料自行重製，非轉載。資料來源標註於各圖頁尾。<br>
+  上游：星圖（財經新聞日報）；下游：合流（主題匯流週報）、House View。
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
