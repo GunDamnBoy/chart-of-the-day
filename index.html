@@ -249,12 +249,12 @@ function renderRunlog(){
   const a = DOC.about || {};
   const qa = a.qa_flags || [];
   if(!a.run && !qa.length){ $('#runlog').innerHTML = ''; return; }
-  $('#runlog').innerHTML = `<div class="runlog">
-    <b>本期產出紀錄</b>
+  $('#runlog').innerHTML = `<details class="runlog">
+    <summary style="cursor:pointer">本期產出紀錄（維護用）</summary>
     ${runHtml(a.run)}
     ${qa.length ? `<div class="qa">資料品質旗標（單日跳動異常，待人工覆核）：<br>` +
       qa.map(f => `· ${esc(f.series)}　${esc(f.date)}　${f.pct>0?'+':''}${esc(f.pct)}%　z=${esc(f.z)}`).join('<br>') + `</div>` : ''}
-  </div>`;
+  </details>`;
 }
 
 /* 手機版圖例：chartkit 產的圖例是「頂部置中」、縱軸標題在左上角。圖寬不到 560px 時兩者會疊在一起
@@ -274,7 +274,17 @@ function legendRows(names, w){
   });
   return rows;
 }
+/* 手機版類別軸：類別不超過 12 個時每個都標，字斜放，不讓 ECharts 自動隔幾個才標一個 */
+function allCats(o, w){
+  if(!o || w >= 560 || Array.isArray(o.grid) || Array.isArray(o.xAxis) || !o.xAxis || o.xAxis.type !== 'category') return o;
+  const c = o.xAxis.data || []; if(c.length < 2 || c.length > 12 || c.every(x => /^[\d\/.-]+$/.test(x))) return o;
+  const m = JSON.parse(JSON.stringify(o)), long = Math.max(...c.map(x => String(x).length));
+  m.xAxis.axisLabel = Object.assign({}, m.xAxis.axisLabel, {interval:0, rotate:45, fontSize:11});
+  m.grid = Object.assign({}, m.grid, {bottom: Math.max((m.grid && +m.grid.bottom) || 0, 24 + Math.round(Math.min(long, 9) * 8.5))});
+  return m;
+}
 function narrowOption(o, w){
+  o = allCats(o, w);
   if(!o || !o.legend || w >= 560) return o;
   const m = JSON.parse(JSON.stringify(o));
   const names = [...new Set((m.series || []).map(x => x.name).filter(Boolean))];
