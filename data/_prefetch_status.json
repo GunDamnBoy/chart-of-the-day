@@ -1,9 +1,9 @@
 {
- "started": "2027-01-01T11:00:05+08:00",
- "finished": "2027-01-01T11:02:52+08:00",
+ "started": "2027-01-02T11:00:05+08:00",
+ "finished": "2027-01-02T11:03:12+08:00",
  "host": "Mac-mini.local",
- "requested": 56,
- "ok": 44,
+ "requested": 62,
+ "ok": 50,
  "failed": {
   "^TWOII": "RuntimeError: ^TWOII：握手客戶端回空表 —— **空不是「沒有資料」**，多半是 yfinance 又被改壞或該代號不存在"
  },
@@ -195,6 +195,42 @@
    "monthly": true
   },
   {
+   "id": "DFEDTARU",
+   "n": 4384,
+   "last": "2027-01-01",
+   "monthly": false
+  },
+  {
+   "id": "PCE",
+   "n": 143,
+   "last": "2026-11-01",
+   "monthly": true
+  },
+  {
+   "id": "PCEC96",
+   "n": 143,
+   "last": "2026-11-01",
+   "monthly": true
+  },
+  {
+   "id": "IWD",
+   "n": 3017,
+   "last": "2026-12-31",
+   "monthly": false
+  },
+  {
+   "id": "IWF",
+   "n": 3017,
+   "last": "2026-12-31",
+   "monthly": false
+  },
+  {
+   "id": "KRE",
+   "n": 3017,
+   "last": "2026-12-31",
+   "monthly": false
+  },
+  {
    "id": "SOXQ",
    "n": 1396,
    "last": "2026-12-31",
@@ -250,8 +286,8 @@
   },
   {
    "id": "NASDAQCOM",
-   "n": 3017,
-   "last": "2026-12-30",
+   "n": 3018,
+   "last": "2026-12-31",
    "monthly": false
   },
   {

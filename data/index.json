@@ -1,7 +1,26 @@
 {
  "title": "每日五圖 · Chart of the Day",
- "updated": "2027-01-01T03:36:50+00:00",
+ "updated": "2027-01-02T03:37:24+00:00",
  "days": [
+  {
+   "date": "2027-01-02",
+   "weekday": "六",
+   "headline": "美以再炸伊朗，上次開戰後黃金跌 14%、股票 60 天收復",
+   "charts": 5,
+   "themes": [
+    "地緣政治（中東與戰事）",
+    "能源與原物料",
+    "美股與財報",
+    "央行、利率與匯率",
+    "AI 與半導體"
+   ],
+   "kinds": [
+    "grouped_bar",
+    "scatter",
+    "timeseries"
+   ],
+   "file": "data/2027-01-02.json"
+  },
   {
    "date": "2027-01-01",
    "weekday": "五",
@@ -2757,6 +2776,6 @@
    ]
   }
  ],
- "updatedLabel": "1/1 11:36",
- "count": 147
+ "updatedLabel": "1/2 11:37",
+ "count": 148
 }
